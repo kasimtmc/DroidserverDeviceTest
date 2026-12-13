@@ -2544,6 +2544,29 @@
             "Bellek uyarı eşiğini boşaltıp kaydedin."
           ],
           "beklenen": "Uygulama normal başlar. <code>ulimit -n</code> 1024, nice DroidServer'ınkinden 5 fazla. Metriklerde \"Servis belleği: ad N MB\" ve panelde Servis belleği tablosu. 20 MB'ı aşan servis için \"Servis çok bellek kullanıyor\" sağlık uyarısı gelir; eşik silinince \"düzeldi\" gider."
+        },
+        {
+          "id": "f22a16",
+          "baslik": "Minecraft Java sunucusu (şablon)",
+          "yapilacaklar": [
+            "Bileşenler'den Java (OpenJDK) kurulu olsun (25 yayınlanana kadar 21 ise ekrandaki sürüm uyarısını not edin).",
+            "Uygulamalar &gt; <b>Minecraft sunucusu kur</b>: önerilen belleği not edin, Bedrock kapalı, EULA'yı işaretleyip <b>Kur ve başlat</b>.",
+            "Loglar'ı izleyin: indirme, Paper'ın ilk başlangıcı (oyunu indirir, dünyayı oluşturur), sağlık denetimi.",
+            "Aynı ağdaki bir bilgisayardan Minecraft Java ile <code>telefon-ip:25565</code> adresine bağlanın; Metrikler'de dış port ve servis belleği.",
+            "Uygulamayı Durdur ile durdurun, Loglar'da dünyanın kaydedildiğini (Saving chunks) görün; yeniden başlatıp dünyanın korunduğunu kontrol edin."
+          ],
+          "beklenen": "Kurulum birkaç dakikada biter; oyuncu bağlanır. Durdurunca Paper dünyayı kaydedip kapanır (60 sn içinde, SIGKILL yok). Yeniden başlatınca aynı dünya açılır. Yedekte <code>volumes/server</code> yer alır."
+        },
+        {
+          "id": "f22a17",
+          "baslik": "Minecraft Bedrock oyuncuları (Geyser)",
+          "yapilacaklar": [
+            "Şablonu Bedrock açık olarak (yeni ad, örn. minecraft-2) kurun ya da ilkini silip yeniden kurun.",
+            "Loglar'da Geyser'in 19132'de başladığını ve Floodgate'in yüklendiğini görün (auth-type floodgate kendiliğinden seçilmeli).",
+            "Aynı ağdaki bir telefon/tabletten Minecraft (Bedrock) ile Sunucular &gt; Sunucu ekle: telefon-ip, port 19132.",
+            "Doğrudan erişim açıksa Erişim kartında UDP ve TCP 19132'nin modemde açıldığını görün."
+          ],
+          "beklenen": "Bedrock oyuncusu Java hesabı olmadan aynı dünyaya katılır (ilk girişte güven sorusu gelebilir). Sorun giderici dış portlarda 19132'yi gösterir."
         }
       ]
     }
