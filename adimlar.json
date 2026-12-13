@@ -2396,6 +2396,110 @@
           "beklenen": "Play'in değerlendirme penceresi bir kez çıkabilir (Play kotası yüzünden çıkmayabilir; çıkmaması hata değil). Sonraki açılışlarda yeniden istenmez."
         }
       ]
+    },
+    {
+      "id": "faz22a",
+      "baslik": "Servis tanımı: portlar, birimler, sağlık, başlat/durdur (22.1, 22.3)",
+      "not": "Gelişmiş adımlar konfigürasyonu Sunucu &gt; <b>Gelişmiş (JSON)</b>'dan düzenler. Bir uygulama (Faz 15) ve bir servis bileşeni (örn. Redis) kurulu olmalı. Play sürümünde deneme süresi içinde deneyin; salt okunur kip ayrı adımda.",
+      "adimlar": [
+        {
+          "id": "f22a1",
+          "baslik": "Güncellemeden sonra her şey eskisi gibi",
+          "yapilacaklar": [
+            "Yeni sürümü kurun, sunucuyu başlatın.",
+            "Uygulamalar ve Bileşenler ekranlarına, Loglar'a bakın."
+          ],
+          "beklenen": "Uygulamalar ve bileşenler eskisi gibi başlar; Loglar'da yeni hata ya da uyarı yok."
+        },
+        {
+          "id": "f22a2",
+          "baslik": "Bileşeni durdur: kalıcı",
+          "yapilacaklar": [
+            "Bileşenler'de çalışan servis bileşeninde (örn. Redis) <b>Durdur</b>.",
+            "Sunucuyu durdurup yeniden başlatın."
+          ],
+          "beklenen": "Kartta <b>Durduruldu</b> etiketi. Yeniden başlatmadan sonra da çalışmaz; Loglar'da \"elle durdurulmuş; başlatılmadı\"."
+        },
+        {
+          "id": "f22a3",
+          "baslik": "Bileşeni başlat ve yeniden başlat",
+          "yapilacaklar": [
+            "Aynı kartta <b>Başlat</b>; çalışınca <b>Yeniden başlat</b>."
+          ],
+          "beklenen": "Başlat'tan sonra <b>Çalışıyor</b>. Yeniden başlatta Loglar'da \"yeniden başlatılıyor\" ve yeni pid."
+        },
+        {
+          "id": "f22a4",
+          "baslik": "Kullanılan veritabanı korunur",
+          "yapilacaklar": [
+            "Veritabanı PostgreSQL ise postgres kartına bakın.",
+            "Bilgisayardan komutu çalıştırın."
+          ],
+          "komut": "curl -s -X POST http://{IP}:8080/api/_components/postgres/stop -H \"Authorization: Bearer {KEY}\"",
+          "beklenen": "Kartta Durdur ve Yeniden başlat yok. Komut 409 ve \"sunucunun kullandığı veritabanı\" iletisi döner. (SQLite kullanıyorsanız atlayın.)"
+        },
+        {
+          "id": "f22a5",
+          "baslik": "Uygulamayı durdur ve başlat",
+          "yapilacaklar": [
+            "Uygulamalar'da çalışan uygulamada <b>Durdur</b>, sonra <b>Başlat</b>."
+          ],
+          "beklenen": "Durdurunca durum \"elle durduruldu\", yolu (örn. /apps/api) yanıt vermez. Başlatınca sağlık denetiminden geçip yeniden yanıt verir."
+        },
+        {
+          "id": "f22a6",
+          "baslik": "API ile durum ve durdurma",
+          "yapilacaklar": [
+            "Komutu çalıştırın; sonra aynı uygulamayı Uygulamalar ekranından başlatın."
+          ],
+          "komut": "curl -s http://{IP}:8080/api/_components -H \"Authorization: Bearer {KEY}\"; curl -s -X POST http://{IP}:8080/api/_apps/api/stop -H \"Authorization: Bearer {KEY}\"",
+          "beklenen": "Bileşen listesi (id, phase, stopped, protected) gelir; durdurma 202 döner ve uygulama durur. Uygulamanın adı farklıysa komuttaki <code>api</code>'yi değiştirin."
+        },
+        {
+          "id": "f22a7",
+          "baslik": "Web paneli ve denetim kaydı",
+          "yapilacaklar": [
+            "Web panelinde <b>Servisler</b>: Kendi uygulamalarınız tablosu ve <b>Bileşenler</b> kartı.",
+            "Bir bileşeni panelden durdurup başlatın; telefonda Denetim kaydı ekranına bakın."
+          ],
+          "beklenen": "Düğmeler çalışır, durum \"elle durduruldu\" olur. Denetim kaydında <code>components.stop</code> ve <code>components.start</code> satırları var (uygulamadan yapılanlar da)."
+        },
+        {
+          "id": "f22a8",
+          "baslik": "Salt okunur kipte kapalı (Play)",
+          "yapilacaklar": [
+            "Deneme bitmiş Play kopyasında Durdur/Başlat'a basın; API ile f22a6'daki durdurmayı deneyin."
+          ],
+          "beklenen": "Düğme satın alma penceresini açar; API 402 döner. Tam sürümde bu adımı atlayın."
+        },
+        {
+          "id": "f22a9",
+          "baslik": "Port ve birim ortam değişkenleri",
+          "yapilacaklar": [
+            "Uygulamaya Sunucu &gt; <b>Gelişmiş (JSON)</b>'da ekleyin: <code>\"ports\": [{\"name\": \"extra\", \"protocol\": \"tcp\", \"port\": 4100}], \"volumes\": [{\"name\": \"data\", \"backup\": true}]</code> ve kaydedin.",
+            "Uygulamanız ortam değişkenlerini yazdırabiliyorsa <code>PORT_EXTRA</code> ve <code>VOLUME_DATA</code>'ya bakın."
+          ],
+          "beklenen": "Kaydedilir ve deploy olur. <code>PORT_EXTRA=4100</code>, <code>VOLUME_DATA</code> uygulamanın <code>volumes/data</code> klasörü. Port 8080 ya da başka uygulamanın portu yazılırsa kayıt hatayla reddedilir."
+        },
+        {
+          "id": "f22a10",
+          "baslik": "Birim yedeğe girer",
+          "yapilacaklar": [
+            "f22a9'daki birime bir dosya yazdırın (ya da uygulama zaten yazıyorsa bekleyin).",
+            "Yedekler'den yedek alın, sonra o yedeği geri yükleyin."
+          ],
+          "beklenen": "Geri yüklemeden sonra dosya birimde durur; uygulama geri yüklemede durup deploy'da yeniden başlar."
+        },
+        {
+          "id": "f22a11",
+          "baslik": "Sağlık denetimi türü",
+          "yapilacaklar": [
+            "Uygulamaya <code>\"healthCheck\": {\"type\": \"command\", \"command\": [\"sh\", \"-c\", \"exit 1\"], \"timeoutSec\": 10}</code> ekleyip yeni bir sürüm yükleyin (zip ya da Git).",
+            "Sonra <code>healthCheck</code>'i silip kaydedin."
+          ],
+          "beklenen": "Yeni sürüm sağlık denetiminden geçmez, önceki sürüme dönülür; Loglar'da neden yazar. Silince normal çalışır."
+        }
+      ]
     }
   ]
 }
