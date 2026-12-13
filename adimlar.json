@@ -2511,6 +2511,28 @@
             "Uygulamayı <b>Durdur</b>'a basın ve tekrar bağlanmayı deneyin; sonra <b>Başlat</b>."
           ],
           "beklenen": "Bağlantı servise ulaşır. Loglar'da <code>[uygulama] TCP 4101: ... bağlandı</code> ve <code>ayrıldı (... KB)</code>. Metriklerde dış port satırı (bağlı, toplam, gelen/giden). İzin listesindeyken bağlantı hemen kapanır, Loglar'da \"reddedildi: izin listesinde değil\". Durdurulunca 4101 kapanır (bağlantı reddedilir), başlatınca yeniden açılır. Dış portu sunucunun portu (8080) yapmak kaydetmede hata verir."
+        },
+        {
+          "id": "f22a13",
+          "baslik": "UDP dış port",
+          "yapilacaklar": [
+            "UDP dinleyen bir uygulamada (ör. <code>PORT_VOICE</code>'tan okuyan basit bir UDP yankı sunucusu) port ekleyin: ad <code>voice</code>, UDP, 4200, <b>Dış port</b> 4201; kaydedip deploy edin.",
+            "Aynı uygulamaya TCP 4300 / dış port 4201 de ekleyin (aynı numara, farklı protokol); kaydedin.",
+            "Bilgisayardan: <code>nc -u &lt;telefon-ip&gt; 4201</code> ile birkaç satır yazın; iki ayrı terminalden aynı anda deneyin.",
+            "2 dakika hiçbir şey yazmadan bekleyin, Loglar'a bakın."
+          ],
+          "beklenen": "Kayıt hatasız (TCP ve UDP aynı numara). Her terminal yalnızca kendi yanıtını alır. Loglar'da <code>[uygulama] UDP 4201: ... bağlandı</code>; 2 dk sonra <code>ayrıldı</code>. Metriklerde UDP satırı (bağlı, toplam)."
+        },
+        {
+          "id": "f22a14",
+          "baslik": "Modemde servis portu ve sorun giderici",
+          "yapilacaklar": [
+            "Erişimi Doğrudan (Wi-Fi) yapın, modem yönlendirmesi açık olsun; f22a12/f22a13'teki dış portlar dursun.",
+            "Durum ekranındaki Erişim kartına bakın.",
+            "Sorun gidericiyi açın.",
+            "Erişimi Yalnızca yerel ağ'a çevirip sorun gidericiye yeniden bakın."
+          ],
+          "beklenen": "Modem UPnP/NAT-PMP destekliyorsa Erişim kartında \"Modemde servis portları açık: TCP 4101, UDP 4201…\"; desteklemiyorsa uyarıyla neden yazar. Sorun gidericide \"Servis portları modemde açık\". Yerel ağda: \"Dışarıya açık servis portları\" bilgisi (CGNAT ve Cloudflare notuyla)."
         }
       ]
     }
