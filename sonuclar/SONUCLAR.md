@@ -3,7 +3,7 @@
 > Bu dosya `sonuclar/sonuclar.json`'dan otomatik üretilir; elle düzenlemeyin.
 
 - Son güncelleme: 2026-11-02T12:53:46.787Z
-- 257 adım: Tamam 178, Sorun 3, Atlandı 1, Bekliyor 75
+- 258 adım: Tamam 178, Sorun 3, Atlandı 1, Bekliyor 76
 
 ## Sorunlar (3)
 
@@ -26,7 +26,7 @@
   - Not: Xiaomi (HyperOS/MIUI): Pil tasarrufu > 'Arka plan uygulamalarını kısıtla' seçildi. Bu MIUI PowerKeeper ayarı; Android'e arka plan kısıtı olarak yansımıyor (RUN_ANY_IN_BACKGROUND allow, isBackgroundRestricted false), yalnızca pil optimizasyonu muafiyeti kalkıyor. Sorun giderici kırmızı 'Arka plan kullanımı kısıtlı' yerine en üstte sarı 'Battery optimization is on' gösterdi; 'Open battery setting' sistemin 'Uygulamaların pil kullanımı' sayfasını açtı ('Arka planda kullanıma izin ver' anahtarı). Stok 'Kısıtlı' seçeneği bu telefonda yok; beklenen kırmızı bulgu için stok Android (Pixel vb.) gerekir.
   - Zaman: 2026-11-01T15:33:53.958Z
 
-## Bekleyenler (75)
+## Bekleyenler (76)
 
 - **td2** · Veri kalitesi, güvenlik ve geliştirici araçları (Faz 12) › E-postayla kodla giriş
 - **by1** · Veri kalitesi, güvenlik ve geliştirici araçları (Faz 12) › Bulut yedeği
@@ -103,6 +103,7 @@
 - **f22a9** · Servis tanımı: portlar, birimler, sağlık, başlat/durdur (22.1, 22.3) › Port ve birim ortam değişkenleri
 - **f22a10** · Servis tanımı: portlar, birimler, sağlık, başlat/durdur (22.1, 22.3) › Birim yedeğe girer
 - **f22a11** · Servis tanımı: portlar, birimler, sağlık, başlat/durdur (22.1, 22.3) › Sağlık denetimi türü
+- **f22a12** · Servis tanımı: portlar, birimler, sağlık, başlat/durdur (22.1, 22.3) › TCP dış port
 
 ## Tamamlananlar (178)
 

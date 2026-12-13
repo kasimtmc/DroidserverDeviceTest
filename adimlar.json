@@ -2499,6 +2499,18 @@
             "Sonra <code>healthCheck</code>'i silip kaydedin."
           ],
           "beklenen": "Yeni sürüm sağlık denetiminden geçmez, önceki sürüme dönülür; Loglar'da neden yazar. Silince normal çalışır."
+        },
+        {
+          "id": "f22a12",
+          "baslik": "TCP dış port",
+          "yapilacaklar": [
+            "TCP dinleyen bir uygulamada (ör. <code>PORT_GAME</code>'i okuyan basit bir sunucu) <b>Düzenle</b> &gt; <b>Portlar ve klasörler</b>: port <code>game</code>, TCP, 4100, <b>Dış port</b> 4101; kaydedip deploy edin.",
+            "Bilgisayardan aynı Wi-Fi'da: <code>nc &lt;telefon-ip&gt; 4101</code> ile bağlanıp birkaç satır yazın, kapatın.",
+            "Durum &gt; Son 1 saat ve web panelinde Metrikler'e bakın.",
+            "Güvenlik duvarında izin listesine yalnızca <code>203.0.113.0/24</code> yazıp yerel ağ iznini kapatın; tekrar bağlanmayı deneyin. Sonra eski hâline getirin.",
+            "Uygulamayı <b>Durdur</b>'a basın ve tekrar bağlanmayı deneyin; sonra <b>Başlat</b>."
+          ],
+          "beklenen": "Bağlantı servise ulaşır. Loglar'da <code>[uygulama] TCP 4101: ... bağlandı</code> ve <code>ayrıldı (... KB)</code>. Metriklerde dış port satırı (bağlı, toplam, gelen/giden). İzin listesindeyken bağlantı hemen kapanır, Loglar'da \"reddedildi: izin listesinde değil\". Durdurulunca 4101 kapanır (bağlantı reddedilir), başlatınca yeniden açılır. Dış portu 8080 ya da 25565 dışında dinlenen bir porta eşitlemek kaydetmede hata verir."
         }
       ]
     }
