@@ -2533,6 +2533,17 @@
             "Erişimi Yalnızca yerel ağ'a çevirip sorun gidericiye yeniden bakın."
           ],
           "beklenen": "Modem UPnP/NAT-PMP destekliyorsa Erişim kartında \"Modemde servis portları açık: TCP 4101, UDP 4201…\"; desteklemiyorsa uyarıyla neden yazar. Sorun gidericide \"Servis portları modemde açık\". Yerel ağda: \"Dışarıya açık servis portları\" bilgisi (CGNAT ve Cloudflare notuyla)."
+        },
+        {
+          "id": "f22a15",
+          "baslik": "Kaynak ipuçları ve servis belleği",
+          "yapilacaklar": [
+            "Bir uygulamada <b>Düzenle</b> &gt; <b>Kaynak ipuçları</b>: Öncelik 5, Açık dosya sınırı 1024, Bellek uyarı eşiği 20; kaydedip deploy edin.",
+            "Uygulama ortamı yazdırabiliyorsa <code>ulimit -n</code> ve <code>cat /proc/self/stat</code> (19. alan nice) çıktısına bakın.",
+            "Durum &gt; Son 1 saat ve web panelinde Metrikler'e bakın; birkaç dakika bekleyin.",
+            "Bellek uyarı eşiğini boşaltıp kaydedin."
+          ],
+          "beklenen": "Uygulama normal başlar. <code>ulimit -n</code> 1024, nice DroidServer'ınkinden 5 fazla. Metriklerde \"Servis belleği: ad N MB\" ve panelde Servis belleği tablosu. 20 MB'ı aşan servis için \"Servis çok bellek kullanıyor\" sağlık uyarısı gelir; eşik silinince \"düzeldi\" gider."
         }
       ]
     }
