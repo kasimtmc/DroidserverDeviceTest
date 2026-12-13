@@ -2510,7 +2510,7 @@
             "Güvenlik duvarında izin listesine yalnızca <code>203.0.113.0/24</code> yazıp yerel ağ iznini kapatın; tekrar bağlanmayı deneyin. Sonra eski hâline getirin.",
             "Uygulamayı <b>Durdur</b>'a basın ve tekrar bağlanmayı deneyin; sonra <b>Başlat</b>."
           ],
-          "beklenen": "Bağlantı servise ulaşır. Loglar'da <code>[uygulama] TCP 4101: ... bağlandı</code> ve <code>ayrıldı (... KB)</code>. Metriklerde dış port satırı (bağlı, toplam, gelen/giden). İzin listesindeyken bağlantı hemen kapanır, Loglar'da \"reddedildi: izin listesinde değil\". Durdurulunca 4101 kapanır (bağlantı reddedilir), başlatınca yeniden açılır. Dış portu 8080 ya da 25565 dışında dinlenen bir porta eşitlemek kaydetmede hata verir."
+          "beklenen": "Bağlantı servise ulaşır. Loglar'da <code>[uygulama] TCP 4101: ... bağlandı</code> ve <code>ayrıldı (... KB)</code>. Metriklerde dış port satırı (bağlı, toplam, gelen/giden). İzin listesindeyken bağlantı hemen kapanır, Loglar'da \"reddedildi: izin listesinde değil\". Durdurulunca 4101 kapanır (bağlantı reddedilir), başlatınca yeniden açılır. Dış portu sunucunun portu (8080) yapmak kaydetmede hata verir."
         }
       ]
     }
