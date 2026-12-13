@@ -2476,10 +2476,11 @@
           "id": "f22a9",
           "baslik": "Port ve birim ortam değişkenleri",
           "yapilacaklar": [
-            "Uygulamaya Sunucu &gt; <b>Gelişmiş (JSON)</b>'da ekleyin: <code>\"ports\": [{\"name\": \"extra\", \"protocol\": \"tcp\", \"port\": 4100}], \"volumes\": [{\"name\": \"data\", \"backup\": true}]</code> ve kaydedin.",
-            "Uygulamanız ortam değişkenlerini yazdırabiliyorsa <code>PORT_EXTRA</code> ve <code>VOLUME_DATA</code>'ya bakın."
+            "Uygulamalar'da uygulamayı <b>Düzenle</b> &gt; <b>Portlar ve klasörler</b>: <b>Port ekle</b> (ad <code>extra</code>, port 4100, TCP) ve <b>Birim ekle</b> (ad <code>data</code>, Yedeğe dahil et açık); <b>Kaydet ve deploy et</b>.",
+            "Uygulamanız ortam değişkenlerini yazdırabiliyorsa <code>PORT_EXTRA</code> ve <code>VOLUME_DATA</code>'ya bakın.",
+            "Ek porta 8080 yazıp kaydetmeyi deneyin."
           ],
-          "beklenen": "Kaydedilir ve deploy olur. <code>PORT_EXTRA=4100</code>, <code>VOLUME_DATA</code> uygulamanın <code>volumes/data</code> klasörü. Port 8080 ya da başka uygulamanın portu yazılırsa kayıt hatayla reddedilir."
+          "beklenen": "Alanların yanında PORT_EXTRA ve VOLUME_DATA görünür; kaydedilir ve deploy olur. <code>PORT_EXTRA=4100</code>, <code>VOLUME_DATA</code> uygulamanın <code>volumes/data</code> klasörü. 8080 hatayla reddedilir. HTTP portu boşaltılınca Yol ve erişim alanları gizlenir."
         },
         {
           "id": "f22a10",
