@@ -2571,6 +2571,67 @@
           "beklenen": "Bedrock oyuncusu Java hesabı olmadan aynı dünyaya katılır (ilk girişte güven sorusu gelebilir). Sorun giderici dış portlarda 19132'yi gösterir."
         }
       ]
+    },
+    {
+      "id": "faz25",
+      "baslik": "Video ve akıllı TV (DLNA) (Faz 25)",
+      "not": "Sunucu &gt; <b>Video</b> ekranı. Telefonla TV/bilgisayar aynı Wi-Fi'da olmalı. Claude 14 Aralık 2026'da debug sürümünde API, belirteçli adres, Range, altyazı, kalınan yer, SSDP, DLNA Browse/akış ve WebDAV'ı komutla denedi (23/23); aşağıdakiler gerçek istemcilerle yapılacaklar.",
+      "adimlar": [
+        {
+          "id": "f25a1",
+          "baslik": "Klasör seçme ve tarama",
+          "yapilacaklar": [
+            "Video ekranında <b>Video hizmeti açık</b>'ı açın, <b>Klasör ekle</b> ile videolarınızın olduğu klasörü seçin.",
+            "<b>Kaydet ve deploy et</b>, sonra <b>Şimdi tara</b>."
+          ],
+          "beklenen": "Video sayısı görünür; Loglar'da \"açılamayan klasör\" uyarısı yok."
+        },
+        {
+          "id": "f25a2",
+          "baslik": "Tarayıcıda belirteçli adresle izleme",
+          "yapilacaklar": [
+            "Klasörde <b>Adresi bilen herkes izleyebilir</b>'i açıp kaydedin; görünen adresi <b>Kopyala</b>.",
+            "Adresi bilgisayarın tarayıcısında açın; bir öğenin <code>url</code>'sini yeni sekmede açın, ileri sarın."
+          ],
+          "beklenen": "Video oynar ve ileri sarılabilir; adres anahtar istemez."
+        },
+        {
+          "id": "f25a3",
+          "baslik": "Adresi yenileme",
+          "yapilacaklar": [
+            "<b>Adresi yenile</b>'ye basın.",
+            "Eski adresi tarayıcıda yeniden açın."
+          ],
+          "beklenen": "Eski adres 404 verir; yeni adres çalışır."
+        },
+        {
+          "id": "f25a4",
+          "baslik": "Akıllı TV (DLNA)",
+          "yapilacaklar": [
+            "Video ya da Müzik ekranında <b>TV'de göster</b>'i açıp kaydedin.",
+            "TV'de Kaynaklar/Medya listesini açın; sunucunun adını seçin, Video → klasör → bir video."
+          ],
+          "beklenen": "Sunucu TV'de görünür, video oynar ve ileri sarılır; videonun yanında .srt varsa (Samsung) altyazı görünür. TV markasını nota yazın."
+        },
+        {
+          "id": "f25a5",
+          "baslik": "VLC (UPnP)",
+          "yapilacaklar": [
+            "Bilgisayarda ya da telefonda VLC: Yerel Ağ → Evrensel Tak ve Kullan (UPnP).",
+            "Sunucuyu açın; Müzik → Albümler'den bir şarkı, Video'dan bir video oynatın."
+          ],
+          "beklenen": "Klasörler, albümler ve sanatçılar görünür; ikisi de oynar."
+        },
+        {
+          "id": "f25a6",
+          "baslik": "Kodi (ağ sürücüsünden video)",
+          "yapilacaklar": [
+            "Ağ sürücüsü ekranında <b>video</b> paylaşımını açın.",
+            "Kodi: Videolar → Dosyalar → Kaynak ekle → WebDAV (HTTP), adres <code>{IP}:8080/dav/video</code>, ağ sürücüsünün kullanıcı adı ve parolası."
+          ],
+          "beklenen": "Klasörler görünür, video oynar; yazma (silme, yeni klasör) reddedilir."
+        }
+      ]
     }
   ]
 }

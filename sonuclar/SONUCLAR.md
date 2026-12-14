@@ -3,7 +3,7 @@
 > Bu dosya `sonuclar/sonuclar.json`'dan otomatik üretilir; elle düzenlemeyin.
 
 - Son güncelleme: 2026-11-02T12:53:46.787Z
-- 263 adım: Tamam 178, Sorun 3, Atlandı 1, Bekliyor 81
+- 269 adım: Tamam 178, Sorun 3, Atlandı 1, Bekliyor 87
 
 ## Sorunlar (3)
 
@@ -26,7 +26,7 @@
   - Not: Xiaomi (HyperOS/MIUI): Pil tasarrufu > 'Arka plan uygulamalarını kısıtla' seçildi. Bu MIUI PowerKeeper ayarı; Android'e arka plan kısıtı olarak yansımıyor (RUN_ANY_IN_BACKGROUND allow, isBackgroundRestricted false), yalnızca pil optimizasyonu muafiyeti kalkıyor. Sorun giderici kırmızı 'Arka plan kullanımı kısıtlı' yerine en üstte sarı 'Battery optimization is on' gösterdi; 'Open battery setting' sistemin 'Uygulamaların pil kullanımı' sayfasını açtı ('Arka planda kullanıma izin ver' anahtarı). Stok 'Kısıtlı' seçeneği bu telefonda yok; beklenen kırmızı bulgu için stok Android (Pixel vb.) gerekir.
   - Zaman: 2026-11-01T15:33:53.958Z
 
-## Bekleyenler (81)
+## Bekleyenler (87)
 
 - **td2** · Veri kalitesi, güvenlik ve geliştirici araçları (Faz 12) › E-postayla kodla giriş
 - **by1** · Veri kalitesi, güvenlik ve geliştirici araçları (Faz 12) › Bulut yedeği
@@ -109,6 +109,12 @@
 - **f22a15** · Servis tanımı: portlar, birimler, sağlık, başlat/durdur (22.1, 22.3) › Kaynak ipuçları ve servis belleği
 - **f22a16** · Servis tanımı: portlar, birimler, sağlık, başlat/durdur (22.1, 22.3) › Minecraft Java sunucusu (şablon)
 - **f22a17** · Servis tanımı: portlar, birimler, sağlık, başlat/durdur (22.1, 22.3) › Minecraft Bedrock oyuncuları (Geyser)
+- **f25a1** · Video ve akıllı TV (DLNA) (Faz 25) › Klasör seçme ve tarama
+- **f25a2** · Video ve akıllı TV (DLNA) (Faz 25) › Tarayıcıda belirteçli adresle izleme
+- **f25a3** · Video ve akıllı TV (DLNA) (Faz 25) › Adresi yenileme
+- **f25a4** · Video ve akıllı TV (DLNA) (Faz 25) › Akıllı TV (DLNA)
+- **f25a5** · Video ve akıllı TV (DLNA) (Faz 25) › VLC (UPnP)
+- **f25a6** · Video ve akıllı TV (DLNA) (Faz 25) › Kodi (ağ sürücüsünden video)
 
 ## Tamamlananlar (178)
 
